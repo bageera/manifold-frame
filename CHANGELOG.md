@@ -62,6 +62,21 @@ linux-arm64 leg, gated on W8-F5 closure):
     `experimental: false`, conformance fixtures on); the B4 consumer
     gates run per matrix leg. Platform advertising stays OFF until
     complete qualification.
+  - W9-A1 QUALIFIED — three-leg dry run 47925184320 green at `8a9b060`
+    (CI green same sha): builds + ten-leg validators + B4 on x86_64,
+    aarch64-linux (`runner_arch aarch64` recorded in provenance) and
+    aarch64-macOS; three archives downloaded + re-verified (internal
+    SHA256SUMS 9/9 each, provenance `8a9b06041e92` + engine 1.16.0 +
+    pkg 0.2.0 per target); linux-arm64 receipt = B4.2/4.3/4.5/4.6
+    pass + B4.4 receipt-bearing UNAVAIL (noble arm64 ports = IM6
+    only; the bridge is the W6-C IM7 API — the Intel-leg
+    pass/fail/unavailable pattern, never a silent skip). Machinery
+    fixes along the way: the validator's aarch64 choice (`96baf31`),
+    the UNAVAIL disposition + receipt contract (`416f921`,
+    `8a9b060`). Full evidence + the bounded v0.2.1 recommendation in
+    `docs/w9a1-qualification.md` — NO publication performed; the
+    version stays 0.2.0 pending release-owner approval of the rc
+    stamp.
 - F5 CLOSED 2026-12-07 — the v0.2.0 production release is PUBLIC
   (https://github.com/bageera/manifold-frame/releases/tag/v0.2.0,
   published 19:00:41Z): registry 0.2.0 (2026-11-19, cksum `4b72c0a1…`
