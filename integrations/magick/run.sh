@@ -26,6 +26,15 @@ else
   LIBDIR="$PWD/target/release"
 fi
 mkdir -p /tmp/w6e   # consumer jobs have no producer fixture dump; the bridge output dir must exist
+# W9-A1b diagnostics: make the magick include resolution loud — one
+# line of pkg-config truth + the actual header locations on THIS host.
+echo "B4.4 diag: pkg-config --exists MagickCore rc=$(pkg-config --exists MagickCore; echo $?)"
+echo "B4.4 diag: cflags=[$(pkg-config --cflags MagickCore 2>&1)]"
+echo "B4.4 diag: pcfile=$(pkg-config --variable=pcfiledir MagickCore 2>&1)"
+echo "B4.4 diag: include scan:"
+pkg-config --cflags-only-I MagickCore 2>/dev/null | tr ' ' '\n' | grep '^-I' | sed 's/^-I//' | while read -r d; do
+  [ -d "$d" ] && echo "  $d: $(find "$d" -maxdepth 2 -name 'MagickCore.h' 2>/dev/null | head -2 | tr '\n' ' ')"
+done
 cc -Wall -Wextra -Werror -I "$INCL" integrations/magick/magickload_mnfx.c \
    $(pkg-config --cflags MagickCore) \
    -L "$LIBDIR" -lmanifold_frame_capi -Wl,-rpath,"$LIBDIR" \
