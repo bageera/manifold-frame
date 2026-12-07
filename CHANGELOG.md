@@ -12,20 +12,28 @@ Published as `manifold-frame` 0.1.1 — no wire-API changes behind the
 verification) and the W7-A negative result, plus the refreshed
 README. Registry read-back + fresh-consumer smoke verified at 0.1.1.
 
-# 0.2.0 — release candidate (rc2; W8-F; F5 publication in progress)
+# [0.2.0] — 2026-11-19 (published; rc1 vintage, qualified at `02a4c9a`)
 
-Release-qualification revision. Wire: MNFX v1, unchanged. The Rust
-package moves 0.1.1 → 0.2.0 (additive API volume since 0.1.0: borrowed
-parsing, W8-E limits, the checked producer; all additive, the 0.1.x
-caller contracts intact). The C ABI crate (publish = false, ships in
-the binary archives) moves in lockstep; the C surface — signatures,
-status values, caller-owned memory — is unchanged. Historical notes
-below were written for [Unreleased] during W8; they land in 0.2.0 as
-as the release content. A source change after the F4 requalification
-triggers another rc stamp and a fresh F4 run. rc1 was stamped over the
-F1–F4-qualified tree at `02a4c9a`; post-rc1 edits (`1b099b6` dead-API
-removal; `f509ffc` README/CHANGELOG disposition) re-stamp the candidate
-as **rc2** per that rule — publication waits on a fresh F4.
+PUBLISHED to crates.io on 2026-11-19 by the credential holder from the
+authorized `02a4c9a` freeze (registry truth verified 2026-12-07: index
+cksum `4b72c0a1…99e82ed` == the downloaded `.crate` sha256; created
+2026-11-19T01:20Z; 16 downloads; not yanked; in-crate engine lock
+registry-resolved 1.17.1 — informational; the manifest ships the `1.14`
+floor). The published content is the rc1 release-qualification vintage
+INCLUDING the three owned+limits entry points and the unused `capi`
+feature flag; the post-publication cleanup queues under 0.2.1 below.
+Wire: MNFX v1, unchanged. The Rust package moves 0.1.1 → 0.2.0 (additive
+API volume since 0.1.0: borrowed parsing, W8-E limits, the checked
+producer; all additive, the 0.1.x caller contracts intact). The C ABI
+crate (publish = false, ships in the binary archives) moves in
+lockstep; the C surface — signatures, status values, caller-owned
+memory — is unchanged.
+
+# 0.2.1 — pending (post-publication planning line; NOT published)
+
+The accepted post-publication candidate (rc2 + W9-A0) queues here and
+ships at the next additive bump (W9-A1 CLI pixel-parity + the
+linux-arm64 leg, gated on W8-F5 closure):
 
 - W9-A0 — GA discovery audit PRE-REGISTERED + executed (discovery-ONLY;
   no implementation, no gate re-execution): the initiative's items 1–2

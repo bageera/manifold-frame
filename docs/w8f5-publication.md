@@ -5,11 +5,11 @@
 | Step | Status |
 | --- | --- |
 | 1. Freeze clean checkout of `02a4c9a` | DONE — `../manifold-frame-release` worktree at `02a4c9accd6f…`; packaged `.crate` sha `852e26841972192d8132329dd19455bc27602e54b6f56288886fe515613c6a2d` |
-| 2. Publish `manifold-frame 0.2.0` | **BLOCKED ON CREDENTIAL** — no crates.io token on this host; the user runs `cargo login` interactively (token never in chat) |
-| 3. Registry availability + checksum | pending 2 |
+| 2. Publish `manifold-frame 0.2.0` | **DONE 2026-11-19T01:20Z** — the credential holder published from the authorized `02a4c9a` freeze; registry read-back (2026-12-07): index cksum `4b72c0a1eae45c6c5f1263fee58c5a015d0ffc2b45f80fe2e76a72d6299e82ed` == the downloaded registry `.crate` sha256 (this doc's `852e…` sha was an earlier packaging record, superseded by the registry's own bytes); content verified = the rc1 vintage (rc1 CHANGELOG header, the three owned+limits entry points and the `capi` flag present, in-crate engine lock 1.17.1 registry-resolved — informational only; the manifest ships the `1.14` floor). 16 downloads, not yanked. The "BLOCKED ON CREDENTIAL" state below the line is preserved as the historical record of the plan that this read-back closes. |
+| 3. Registry availability + checksum | DONE 2026-12-07 (row 2's read-back: index/API consistent, checksum verified against downloaded bytes) |
 | 4. `manifold-frame-capi` publish | DISPOSED-BY-DESIGN: `publish = false` verified in F3 (the archives are its distribution; not modified — that would change the approved candidate) |
-| 5. Independent registry consumers | pending 2 (consume_release.sh at 0.2.0) |
-| 6. Tag `v0.2.0` | First cut at `02a4c9a` ABORTED by the publish gate (see incident); re-cut at the machine-fix revision after the registry step, per the approved order |
+| 5. Independent registry consumers | IN FLIGHT 2026-12-07 — `scripts/consume_release.sh 0.2.0` (registry-only: `cargo add manifold-frame@0.2.0` + installed-CLI PNG→MNFX→PNG cycle) |
+| 6. Tag `v0.2.0` | PENDING — re-cut at the `02a4c9a` LINEAGE (the authorized freeze; the vintage the registry carries) + a MACHINERY-ONLY backport of the Tahoe B4 pkg-config fix (`bae839a`'s release.yml hunk; release machinery is not a packaged input), NOT at the post-publication rc2 cleanup lineage (its lib differs from the registered 0.2.0 crates; the C ABI is identical in both, but the ledger pins the published vintage) — the production run's own full gate set is the fresh qualification at the tagged sha |
 | 7. Production binary workflow | run 44421511637: builds/validates/consumers ALL GREEN; publish job REFUSED by the tag-version guard — incident below; re-run after the fix |
 | 8. Draft verification | pending |
 | 9. Public release + downloads | pending |
@@ -41,6 +41,14 @@ publish), executed AFTER the registry publication per the approved
 order.
 
 ## rc2 (2026-12-07) — publication base superseded
+
+**CORRECTED BY THE 2026-12-07 REGISTRY READ-BACK:** crates.io 0.2.0
+already existed (published 2026-11-19 from the `02a4c9a` authorized
+freeze — see the sequence table); the rc2 plan below therefore governs
+the POST-publication candidate lineage only. The registered 0.2.0 is
+the rc1 vintage; the tag lineage follows the `02a4c9a` line (sequence
+table row 6), and the post-publication rc2 content ships later under
+0.2.1 (W9-A1 line).
 
 Post-rc1 the candidate's PACKAGED inputs changed (`1b099b6`: three dead
 API entry points + the unused `capi` feature flag removed; `f509ffc`:
