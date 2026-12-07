@@ -51,6 +51,27 @@ release-profile suite at HEAD + CI at the pushed sha + a release.yml
 dry-run), after which the sequence table below resumes at step 2 with a
 freshly cut freeze + packaged sha.
 
+## Fresh-F4 execution log (rc2)
+
+- Full release-profile suite at `1a30825` (`--release --workspace
+  --all-features`): **90/90 over 19 targets, 0 failed** — lib 46,
+  cli_audit 3, corpus_embed 1 (662 s release vs 14,900 s debug),
+  meta-differential 1, rate_control 1, w5 2, w6e 8, w7a 4, w7b1 3,
+  w8d1 4, w8d2 parity 3 + probe 1, w8e limits 5 + producer 4, capi
+  4 — identical totals to the rc1-qualified vintage.
+- CI 4/4 at `1a30825` (run 47874521534: i686, macos, msrv, linux —
+  all success in ~2 min).
+- release.yml dry-run 47875191214 at `1a30825`: matrix_setup, both
+  builds, both validates, Linux consumer stack, macOS magick/
+  relocatability/hostile legs ALL GREEN; macOS consumer-b4 RED on
+  B4.3 only — the Tahoe runner image's default pkg-config path
+  resolved `vips.pc` but not `libarchive.pc` (a vips `Requires`)
+  even though brew poured the whole dependency chain (libarchive
+  3.8.11 confirmed in the install log). Environment resolution
+  break, NOT a candidate defect. Machinery-only fix in
+  release.yml: the B4 gate step exports PKG_CONFIG_PATH across
+  every brew keg's `.pc` dirs on macOS; candidate inputs untouched.
+
 ## Hold
 
 The public GitHub release stays unpublished until steps 2–5 complete

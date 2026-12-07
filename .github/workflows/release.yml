@@ -145,7 +145,20 @@ jobs:
             python3 -m pip install --quiet --user pillow || \
               python3 -m pip install --quiet --user --break-system-packages pillow
           fi
-      - run: bash scripts/b4_consumer_gate.sh --root "$PWD/consumer" --fixtures "$PWD/fixtures" --evidence b4-evidence.json
+      # macOS (Tahoe runner images): brew pours vips + EVERY dependency keg,
+      # but the default pkg-config search resolves only part of the prefix
+      # (vips.pc found while libarchive.pc — a vips Requires — is not).
+      # Point pkg-config at every keg's .pc dirs explicitly; Linux keeps
+      # the distro default path.
+      - run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            p=""
+            for d in "$(brew --prefix)"/opt/*/lib/pkgconfig "$(brew --prefix)"/lib/pkgconfig "$(brew --prefix)"/share/pkgconfig; do
+              [ -d "$d" ] && p="$p$d:"
+            done
+            export PKG_CONFIG_PATH="${p%:}"
+          fi
+          bash scripts/b4_consumer_gate.sh --root "$PWD/consumer" --fixtures "$PWD/fixtures" --evidence b4-evidence.json
       - uses: actions/upload-artifact@v4
         with:
           name: b4-consumer-${{ matrix.target }}
