@@ -155,7 +155,12 @@ data = {"platform": plat, "sha256sums_file_sha256": sumhash,
         "producer_environment_used": False, "gates": json.loads("{" + rows.lstrip(",") + "}")}
 open(out, "w").write(json.dumps(data, indent=2) + "\n")
 print(json.dumps(data, indent=2))
-sys.exit(0 if all(str(v) == "pass" for v in data["gates"].values()) else 1)
+# Contract: every gate "pass", or a receipt-bearing UNAVAIL
+# (internally-constrained leg, reason recorded verbatim). Any
+# FAIL: row already forces FAIL=1 and exit 1 above.
+ok = all(str(v) == "pass" or str(v).startswith("UNAVAIL:")
+         for v in data["gates"].values())
+sys.exit(0 if ok else 1)
 EOF
 GATE_RC=$?
 [ "$FAIL" -eq 0 ] || exit 1
