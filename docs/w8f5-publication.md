@@ -53,6 +53,20 @@ freshly cut freeze + packaged sha.
 
 ## Fresh-F4 execution log (rc2)
 
+**Vintage decision (2026-12-07, post-qualify catch):** the first
+complete rc2 pass ran engine **1.17.2** because commit `1b099b6` rode
+an in-session path-dep `Cargo.lock` auto-update (1.16.0 → 1.17.2 —
+the engine-tree drift trap, made real: any local cargo run rewrites
+the lock and the vendoring follows the committed lock version). The
+1.17.2 vintage was fully green but contradicted the standing
+disposition (vendored 1.16.0 = release authority; local conformance
+non-promoting), so the lock was RE-PINNED to 1.16.0 at `37c940dd`
+and the release qualification re-runs on that vintage. The 1.17.2
+evidence below is preserved verbatim as the drift-era record and
+DOUBLES AS THE P1 DRIFT REPORT — a separately-run P1 is discharged.
+
+### Vintage A — engine 1.17.2 (drift-era record, evidence complete)
+
 - Full release-profile suite at `1a30825` (`--release --workspace
   --all-features`): **90/90 over 19 targets, 0 failed** — lib 46,
   cli_audit 3, corpus_embed 1 (662 s release vs 14,900 s debug),
@@ -71,6 +85,21 @@ freshly cut freeze + packaged sha.
   break, NOT a candidate defect. Machinery-only fix in
   release.yml: the B4 gate step exports PKG_CONFIG_PATH across
   every brew keg's `.pc` dirs on macOS; candidate inputs untouched.
+- macOS re-run 47878324142 at `bae839a`: **completed/success** — all
+  seven jobs green incl. B4 5/5 on both platforms (evidence
+  receipts: `b4-evidence.json`, `producer_environment_used: false`).
+- Archives independently re-verified (downloaded artifacts,
+  scratch): internal `SHA256SUMS` 9/9 OK on BOTH archives; file
+  hashes `dist-aarch64` `a83ddff5…6dc2351`, `dist-x86_64`
+  `6f3d7c55…00bec4b`; provenance `git_commit = bae839a4…`,
+  `engine_version 1.17.2` (VINTAGE A — see the decision above).
+
+### Vintage B — engine 1.16.0 (release-authority vintage)
+
+Re-pin at `37c940dd` (`Cargo.lock` single line, manifold-codec
+1.16.0 restored). Dry-run 47881851857 dispatched at `37c940dd…`;
+this section records its result (CI at the re-pin sha, dry-run
+jobs, archived SHA256SUMS re-verification, provenance pin).
 
 ## Hold
 
