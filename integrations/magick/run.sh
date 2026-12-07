@@ -32,8 +32,15 @@ echo "B4.4 diag: pkg-config --exists MagickCore rc=$(pkg-config --exists MagickC
 echo "B4.4 diag: cflags=[$(pkg-config --cflags MagickCore 2>&1)]"
 echo "B4.4 diag: pcfile=$(pkg-config --variable=pcfiledir MagickCore 2>&1)"
 echo "B4.4 diag: include scan:"
+echo "B4.4 diag: dpkg magick pkgs: $(dpkg -l 2>/dev/null | awk '/magick/ {print $2, $3}' | tr '\n' ';')"
+for pkg in libmagickcore-6-headers libmagickcore-6.q16-dev libmagickcore-dev; do
+  echo "B4.4 diag: $pkg: $(dpkg -L "$pkg" 2>/dev/null | grep -c "\.h$") .h files; MagickCore.h paths: $(dpkg -L "$pkg" 2>/dev/null | grep "MagickCore.h$" | tr '\n' ' ')"
+done
+echo "B4.4 diag: include roots: $(ls -d /usr/include/ImageMagick* 2>&1)"
+echo "B4.4 diag: cflags-only-I=[$(pkg-config --cflags-only-I MagickCore 2>&1)] rc=$?"
+ls /usr/include/ImageMagick-6/MagickCore/MagickCore.h 2>&1 | head -1
 pkg-config --cflags-only-I MagickCore 2>/dev/null | tr ' ' '\n' | grep '^-I' | sed 's/^-I//' | while read -r d; do
-  [ -d "$d" ] && echo "  $d: $(find "$d" -maxdepth 2 -name 'MagickCore.h' 2>/dev/null | head -2 | tr '\n' ' ')"
+  echo "  $d: $(find "$d" -maxdepth 2 -name 'MagickCore.h' 2>/dev/null | head -2 | tr '\n' ' ')"
 done
 cc -Wall -Wextra -Werror -I "$INCL" integrations/magick/magickload_mnfx.c \
    $(pkg-config --cflags MagickCore) \
