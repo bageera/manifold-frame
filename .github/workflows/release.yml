@@ -50,9 +50,10 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           linux   = {"os": "ubuntu-latest", "target": "x86_64-unknown-linux-gnu", "expect_arch": "x86_64", "fixtures": True,  "experimental": False}
-          macarm  = {"os": "macos-latest",  "target": "aarch64-apple-darwin",    "expect_arch": "arm64",  "fixtures": False, "experimental": False}
+          arm64   = {"os": "ubuntu-24.04-arm", "target": "aarch64-unknown-linux-gnu", "expect_arch": "aarch64", "fixtures": True,  "experimental": False}
+          macarm  = {"os": "macos-latest", "target": "aarch64-apple-darwin",    "expect_arch": "arm64",  "fixtures": False, "experimental": False}
           macintl = {"os": "macos-13",      "target": "x86_64-apple-darwin",     "expect_arch": "x86_64", "fixtures": False, "experimental": True}
-          include = [linux, macarm]
+          include = [linux, arm64, macarm]
           if "${{ inputs.include_intel_x86 }}" == "true":
               include.append(macintel)
           print(f"stage_matrix={json.dumps({'include': include})}")
