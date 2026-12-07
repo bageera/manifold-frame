@@ -40,6 +40,17 @@ script + release notes changed. Requalification = the fresh tag run
 publish), executed AFTER the registry publication per the approved
 order.
 
+## rc2 (2026-12-07) — publication base superseded
+
+Post-rc1 the candidate's PACKAGED inputs changed (`1b099b6`: three dead
+API entry points + the unused `capi` feature flag removed; `f509ffc`:
+README disposition state). The frozen checkout at `02a4c9a` and its
+`.crate` sha `852e…2d` are SUPERSEDED — do not publish from them. The
+publication base is the rc2 revision, gated on a fresh F4 (full
+release-profile suite at HEAD + CI at the pushed sha + a release.yml
+dry-run), after which the sequence table below resumes at step 2 with a
+freshly cut freeze + packaged sha.
+
 ## Hold
 
 The public GitHub release stays unpublished until steps 2–5 complete

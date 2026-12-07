@@ -12,7 +12,7 @@ Published as `manifold-frame` 0.1.1 — no wire-API changes behind the
 verification) and the W7-A negative result, plus the refreshed
 README. Registry read-back + fresh-consumer smoke verified at 0.1.1.
 
-# 0.2.0 — release candidate (rc1; W8-F; F5 publication in progress)
+# 0.2.0 — release candidate (rc2; W8-F; F5 publication in progress)
 
 Release-qualification revision. Wire: MNFX v1, unchanged. The Rust
 package moves 0.1.1 → 0.2.0 (additive API volume since 0.1.0: borrowed
@@ -21,8 +21,11 @@ caller contracts intact). The C ABI crate (publish = false, ships in
 the binary archives) moves in lockstep; the C surface — signatures,
 status values, caller-owned memory — is unchanged. Historical notes
 below were written for [Unreleased] during W8; they land in 0.2.0 as
-the release content. A source change after the F4 requalification
-triggers another rc stamp and a fresh F4 run.
+as the release content. A source change after the F4 requalification
+triggers another rc stamp and a fresh F4 run. rc1 was stamped over the
+F1–F4-qualified tree at `02a4c9a`; post-rc1 edits (`1b099b6` dead-API
+removal; `f509ffc` README/CHANGELOG disposition) re-stamp the candidate
+as **rc2** per that rule — publication waits on a fresh F4.
 
 - Post-rc1 disposition — README state board updated per the agreed
   execution sequence (docs-only; no wire, no API, no test change):
