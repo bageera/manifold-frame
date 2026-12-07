@@ -10,7 +10,7 @@
 //!   mnfx verify <image.png> <in.mnfx>
 
 use manifold::codec::Dims;
-use manifold::img::{self, Image};
+use manifold::img;
 use manifold::mnf8::{encode_mnf8, Profile};
 use manifold::mnf9;
 use manifold_frame::{ChunkType, Codec, ContainerHeader, PixelFormat};
@@ -29,7 +29,11 @@ const USAGE: &str = concat!(
   mnfx decode <in.mnfx> -o out.png
   mnfx verify <image.png> <in.mnfx>
 Notes: the CLI converts PIXELS only (source ICC/EXIF/XMP are not
-carried; v1 contract). --mnf8 (optionally =balanced|=maximum) PINS the
+carried; v1 contract). W9-A1a: decode writes ALL six v1 pixel formats
+exactly — the decoded plane is the PNG wire layout (byte-interleaved
+8-bit; 16-bit samples big-endian), so samples pass through 1:1.
+encode is RGB8-only (the engine's embed shape). verify checks RGB8
+roundtrips. --mnf8 (optionally =balanced|=maximum) PINS the
 embedded payload to the MNF8 engine at that profile; without it the
 encoder ships whichever whole-frame engine stream is smaller."
 );
@@ -134,18 +138,62 @@ fn parse_args() -> Args {
     }
 }
 
-/// Extract the container's pixel plane back into a PNG-writable Image.
-fn image_of(p: &manifold_frame::decode::Pixels) -> Result<Image, String> {
-    match p.format {
-        PixelFormat::Rgb8 => Ok(Image {
-            width: p.dims.width,
-            height: p.dims.height,
-            pixels: p.samples.clone(),
-        }),
-        other => Err(format!(
-            "png export of {other:?} lands with W5's full io surface (RGB8 is the corpus shape)"
-        )),
+/// W9-A1a: write the decoded plane as a PNG. The decoded plane IS the
+/// PNG wire layout for every v1 format (byte-interleaved 8-bit; the
+/// 16-bit planes decode to big-endian samples, PNG's native byte
+/// order), so samples pass through unmodified — no channel swaps, no
+/// color-profile fabrication (the documented limitation stays).
+fn write_png_plane(
+    out: &PathBuf,
+    fmt: PixelFormat,
+    dims: Dims,
+    samples: &[u8],
+) -> Result<(), String> {
+    use std::io::BufWriter;
+    let (color, depth) = match fmt {
+        PixelFormat::Rgb8 => (png::ColorType::Rgb, png::BitDepth::Eight),
+        PixelFormat::Rgba8 => (png::ColorType::Rgba, png::BitDepth::Eight),
+        PixelFormat::Gray8 => (png::ColorType::Grayscale, png::BitDepth::Eight),
+        PixelFormat::GrayA8 => (png::ColorType::GrayscaleAlpha, png::BitDepth::Eight),
+        PixelFormat::Rgb16 => (png::ColorType::Rgb, png::BitDepth::Sixteen),
+        PixelFormat::Gray16 => (png::ColorType::Grayscale, png::BitDepth::Sixteen),
+    };
+    let expect = u64::from(dims.width) * u64::from(dims.height) * fmt.stride_mult() as u64;
+    if samples.len() as u64 != expect {
+        return Err(format!(
+            "plane size {} != format bound {expect}",
+            samples.len()
+        ));
     }
+    let f = std::fs::File::create(out).map_err(|e| format!("create {}: {e}", out.display()))?;
+    let mut enc = png::Encoder::new(BufWriter::new(f), dims.width, dims.height);
+    enc.set_color(color);
+    enc.set_depth(depth);
+    let mut w = enc.write_header().map_err(|e| format!("png header: {e}"))?;
+    w.write_image_data(samples)
+        .map_err(|e| format!("png data: {e}"))?;
+    w.finish().map_err(|e| format!("png finish: {e}"))
+}
+
+fn decode_cmd(args: &Args) {
+    let buf = std::fs::read(&args.src)
+        .unwrap_or_else(|e| die(&format!("read {}: {e}", args.src.display())));
+    // W9-A1a: the bounded borrowed path (W8-E2 ceilings enforced before
+    // allocations; raw planes zero-copy; engine embeds pass through the
+    // engine's own conservative ceilings).
+    let lim = manifold_frame::DecodeLimits::default();
+    let (hdr, chunks) =
+        manifold_frame::parse_borrowed(&buf).unwrap_or_else(|e| die(&format!("parse: {e}")));
+    let (px, _meta) = manifold_frame::decode_image_borrowed_limited(&hdr, &chunks, &lim)
+        .unwrap_or_else(|e| die(&format!("decode: {e}")));
+    write_png_plane(&args.out, px.format, px.dims, &px.samples).unwrap_or_else(|e| die(&e));
+    println!(
+        "mnfx decode {} {}x{} → {}",
+        args.src.display(),
+        px.dims.width,
+        px.dims.height,
+        args.out.display()
+    );
 }
 
 fn encode_cmd(args: &Args) {
@@ -204,24 +252,6 @@ fn encode_cmd(args: &Args) {
         u64::from(dims.width) * u64::from(dims.height),
         st.chosen_flags,
         t0.elapsed().as_millis(),
-    );
-}
-
-fn decode_cmd(args: &Args) {
-    let buf = std::fs::read(&args.src)
-        .unwrap_or_else(|e| die(&format!("read {}: {e}", args.src.display())));
-    let (hdr, chunks) = manifold_frame::parse(&buf).unwrap_or_else(|e| die(&format!("parse: {e}")));
-    let (px, _meta) = manifold_frame::decode_image(&hdr, &chunks)
-        .unwrap_or_else(|e| die(&format!("decode: {e}")));
-    let im = image_of(&px).unwrap_or_else(|e| die(&e));
-    img::save_png(&args.out, px.dims, &im.pixels)
-        .unwrap_or_else(|e| die(&format!("save {}: {e}", args.out.display())));
-    println!(
-        "mnfx decode {} {}x{} → {}",
-        args.src.display(),
-        px.dims.width,
-        px.dims.height,
-        args.out.display()
     );
 }
 

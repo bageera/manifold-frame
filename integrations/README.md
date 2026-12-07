@@ -46,10 +46,14 @@ self-contained forms.
 
 ## Known limitations (documented, not silent)
 
-- The `mnfx` CLI encodes RGB8 via engine embed (MNF8/MNF9) and decodes
-  RGB8 PNGs only. RGBA and 16-bit containers are produced by the
-  serializer paths (non-embedded codecs: raw/zstd; embedded = RGB8 by
-  design) and consumed via the C ABI bridges.
+- The `mnfx` CLI encodes RGB8 via engine embed (MNF8/MNF9). W9-A1a:
+  decode writes ALL six v1 formats to PNG exactly — the decoded plane
+  is the PNG wire layout (byte-interleaved 8-bit; 16-bit samples
+  big-endian), so output samples pass through 1:1; PNG color profiles
+  are not attached. RGBA and 16-bit containers are still produced by
+  the serializer paths (non-embedded codecs: raw/zstd; embedded =
+  RGB8 by design) and consumed via the C ABI bridges or the CLI
+  decoder.
 - Adapter metadata behavior: bridges set interpretation from the wire
   pixel format (sRGB / GRAY); MNFX's ICC/EXIF/XMP chunks are preserved
   by the format but NOT consumed by the adapters, and no color profile

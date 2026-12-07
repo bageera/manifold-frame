@@ -198,6 +198,7 @@ name = "manifold-frame"
 version = "0.2.0"
 dependencies = [
  "manifold-codec",
+ "png 0.18.1",
  "zstd",
 ]
 

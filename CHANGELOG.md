@@ -35,6 +35,33 @@ The accepted post-publication candidate (rc2 + W9-A0) queues here and
 ships at the next additive bump (W9-A1 CLI pixel-parity + the
 linux-arm64 leg, gated on W8-F5 closure):
 
+- W9-A1 EXECUTED — CLI pixel-parity + the linux ARM64 leg (the
+  pre-registered gates; additive surfaces only; NO publication — the
+  version stays 0.2.0 until the bounded release recommendation):
+  - W9-A1a — `mnfx decode` writes ALL six v1 pixel formats to PNG via
+    the bounded borrowed path (`parse_borrowed` +
+    `decode_image_borrowed_limited`; default ceilings — raw planes
+    zero-copy, engine embeds pass through the engine's conservative
+    ceilings). The decoded plane IS the PNG wire layout
+    (byte-interleaved 8-bit; 16-bit samples big-endian = PNG's native
+    order), so samples pass through 1:1 — no channel swaps, no
+    fabricated color profiles. New optional `png` 0.18 dep, gated by
+    and used only under the `cli` feature; the vendored engine pin is
+    UNTOUCHED (the in-session lock drift re-pinned per the recorded
+    trap). Executed gates: `tests/w9a1_cli_parity.rs` — eight
+    spawned-binary cases (all six formats as raw plus RGBA8/RGB16
+    zstd arms), PNG wire metadata (color type, bit depth, dims) and
+    byte-exact samples asserted by reading the PNG back through the
+    png crate; existing `cli_audit` 3/3 retained; fmt + clippy
+    --workspace --all-targets --all-features clean; release-profile
+    suite 91/91 over 20 targets 0 failed (corpus 604 s). Usage text +
+    integrations/README limitations updated (encode stays RGB8-only;
+    no color-profile attachment).
+  - W9-A1b — linux ARM64 native leg added to the release stage matrix
+    (`ubuntu-24.04-arm`, `aarch64-unknown-linux-gnu`,
+    `experimental: false`, conformance fixtures on); the B4 consumer
+    gates run per matrix leg. Platform advertising stays OFF until
+    complete qualification.
 - F5 CLOSED 2026-12-07 — the v0.2.0 production release is PUBLIC
   (https://github.com/bageera/manifold-frame/releases/tag/v0.2.0,
   published 19:00:41Z): registry 0.2.0 (2026-11-19, cksum `4b72c0a1…`

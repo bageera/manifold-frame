@@ -17,11 +17,16 @@ publish = true # the registry consumer gate passed; publication follows
 # consumers resolve the registry version; the path = the working tree.
 manifold-codec = { path = "../manifold", version = "1.14" }
 zstd = "0.13"
+# W9-A1a: the CLI's PNG writer for all six v1 pixel formats — the
+# decoded planes are already PNG-wire-shaped (byte-interleaved 8-bit;
+# 16-bit big-endian), so samples pass through 1:1. Optional: only the
+# CLI feature pulls it.
+png = { version = "0.18", optional = true }
 
 [features]
 default = []
 # The CLI (encode/decode/verify) needs the engines' image-io surface.
-cli = ["manifold-codec/image-io"]
+cli = ["manifold-codec/image-io", "png"]
 
 [[bin]]
 name = "mnfx"
