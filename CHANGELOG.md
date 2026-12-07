@@ -24,6 +24,22 @@ below were written for [Unreleased] during W8; they land in 0.2.0 as
 the release content. A source change after the F4 requalification
 triggers another rc stamp and a fresh F4 run.
 
+- Post-rc1 disposition — README state board updated per the agreed
+  execution sequence (docs-only; no wire, no API, no test change):
+  the status header carries the rc re-stamp rule (post-`1b099b6`
+  cleanup re-stamps the pending rc), a new "Post-rc1 execution order"
+  section fixes the sequence — P0 rc2 stamp + full release-profile
+  suite + fresh F4 qualification + F5 publish (crates.io login
+  outstanding); P1 one-time NON-promoting conformance drift report at
+  the local engine tree (release authority stays the vendored
+  lock-pinned 1.16.0; passing local conformance never authorizes a
+  bump); P2 W7-B1 pledged-src-size memory lever (−56.6% RSS at +3 B
+  frame cost, measured) as an ENGINE-repo promotion decision with its
+  production HOLD unchanged; new research tracks (alpha structural,
+  16-bit joint modeling, region addressing, multiresolution,
+  temporal) NOT authorized; MNFX v1 stays frozen. The duplicated
+  "Verification board:" heading was removed and the Versioning
+  section now states the vendored-pin release authority explicitly.
 - Post-rc1 cleanup — dead-API removal (NO wire change; re-stamps the
   rc per the F4 rule): three unreferenced 0.2.0 entry points removed
   before registry publication (0 call sites across src, capi, tests,

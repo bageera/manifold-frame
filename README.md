@@ -9,7 +9,7 @@ modifying the engines: an MNF8/MNF9 payload embedded under MNFX decodes
 byte-identically to its standalone decode. Design per ADR-009 and its
 review in the manifold repo (`docs/adr-009-mnfx-review.md`).
 
-## Status: W8-F release qualification complete — v0.2.0 rc at `02a4c9a`; F5 publication in progress (docs/w8f5-publication.md)
+## Status: v0.2.0 release candidate — F1–F4 qualified at `02a4c9a`; post-rc1 dead-API cleanup (`1b099b6`) re-stamps the rc; F5 publication pending requalification + crates.io login (docs/w8f5-publication.md)
 
 Release qualification evidence: W8-F1 audit resolution + F2 conformance
 (90 tests / 0 failed over the full release suite; fuzz distributions
@@ -21,7 +21,29 @@ checksums; provenance pins the qualified revision + engine 1.16.0) in
 `docs/w8f4-qualification.md`. Wire format: **MNFX v1, unchanged**. C
 ABI: **unchanged** (two functions, status values, caller-owned memory).
 
-Verification board:
+## Post-rc1 execution order
+
+Measured gains before new research. In order:
+
+- P0 — stamp `rc2` over the post-`1b099b6` tree, run the full
+  release-profile suite, execute a fresh F4 qualification, then F5
+  publish (blocked on the crates.io login).
+- P1 — one-time conformance run at the current local engine tree
+  (1.17.2), recorded as a NON-promoting drift report (reconstruction
+  exactness, payload accounting, versions/commit identities vs the
+  vendored floor). Passing local conformance does not authorize a
+  dependency bump — release authority stays the vendored lock-pinned
+  1.16.0.
+- P2 — W7-B1 pledged-source-size memory lever (−56.6% RSS at +3 B
+  frame cost, measured) is an ENGINE-repo promotion decision in
+  `manifold-codec`; its production HOLD stays in effect.
+- New research tracks (alpha structural coding, 16-bit joint
+  modeling, region addressing, multiresolution, temporal): NOT
+  authorized. Wire stays MNFX v1, frozen.
+
+Execution order: 1. release correctness → 2. dependency conformance →
+3. measured resource-efficiency → 4. demonstrated consumer need → 5.
+new mathematical hypotheses only with evidence, in the owning repo.
 
 Verification board:
 
@@ -98,4 +120,7 @@ memory contract unchanged; the C consumer doc (capi-README.md, shipped
 in the archives) holds the size-query-vs-reconstruction pin.
 `CHANGELOG.md` carries the per-gate history. Engine work (including any memory-tuned
 profile) stays in `manifold-codec`; the frame depends on it by
-semver-compatible version pin, currently `1.14`.
+semver-compatible version pin, currently `1.14`. Release authority is
+the vendored lock-pinned engine (1.16.0 in the F4-qualified archives);
+the local working tree may run ahead — conformance there is drift
+diagnostics, never bump authority.
