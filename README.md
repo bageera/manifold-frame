@@ -67,6 +67,7 @@ Verification board:
 | ImageMagick adapter | `integrations/magick/run.sh`: rgba8/gray16/rgb16 import→export→memcmp == wire plane, thumbnail + PIL cross-check, hostile leg controlled |
 | Release verification | `scripts/consume_release.sh`: fresh third-project build/run of the **published** crate (registry-only deps); result in `docs/w6e-verification.md` |
 | Performance baseline | W6-D measurement-only: `scripts/w6d_bench.py` → `docs/w6d-results.json` + `docs/w6d-performance.md` (bytes, encode/decode medians, peak RSS, per class + profile) |
+| GA readiness (W9-A0) | discovery-only audit `docs/w9a0-ga-audit.md`: the eight GA categories classified with evidence (installation, distribution, CLI, metadata, platforms, integrations, docs, independent consumers), deficiencies ranked (D1 publication blocker → D7 externally blocked Intel leg), and a gated W9-A1 proposal (CLI RGBA/16-bit decode → PNG; linux-arm64 archive leg) — pre-registered, nothing implemented; wire v1, C ABI and the engine HOLD all preserved |
 
 W6-D highlights: balanced beats PNG-9 on every structured class
 (0.15–0.34) and ties noise; decode 4–8 ms CLI / 1.0–3.4 ms in-memory;

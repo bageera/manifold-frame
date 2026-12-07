@@ -27,6 +27,22 @@ F1–F4-qualified tree at `02a4c9a`; post-rc1 edits (`1b099b6` dead-API
 removal; `f509ffc` README/CHANGELOG disposition) re-stamp the candidate
 as **rc2** per that rule — publication waits on a fresh F4.
 
+- W9-A0 — GA discovery audit PRE-REGISTERED + executed (discovery-ONLY;
+  no implementation, no gate re-execution): the initiative's items 1–2
+  were already satisfied by the rc2 qualification (`37c940dd`, engine
+  1.16.0 authority vintage) and the preserved 1.17.2 Vintage A record
+  (the P1 non-promoting comparison — a separate P1 run is discharged).
+  The audit classifies the eight GA categories (installation,
+  distribution, CLI usability, metadata conversion, platform support,
+  integrations, documentation, independent consumer workflows) with
+  repository citations in `docs/w9a0-ga-audit.md`; ranks the
+  demonstrated deficiencies (D1 publication BLOCKED on the user
+  credential; D2 CLI RGBA/16-bit decode-to-PNG; D3 write-side
+  adapters; D4 linux-arm64 leg; D5/D6 deferred for no demonstrated
+  demand; D7 Intel leg externally blocked); and pre-registers gated
+  W9-A1 items (CLI decode + linux-arm64) constrained to additive
+  surfaces — wire MNFX v1, the C ABI, the engine HOLD and all research
+  closures preserved. Nothing starts until F5 publishes.
 - Fresh-F4 rc2 COMPLETE — Vintage B engine 1.16.0 authority vintage
   qualified at `37c940dd` (lock re-pin after the in-session
   path-dep auto-update that shipped the 1b099b6 cleanup; the fully
