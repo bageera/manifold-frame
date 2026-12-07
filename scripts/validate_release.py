@@ -64,7 +64,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", required=True)
     ap.add_argument("--fixtures-dir", required=True, help="regenerated w6e fixtures (.mnfx + .plane)")
-    ap.add_argument("--expect-arch", required=True, choices=["arm64", "x86_64"])
+    ap.add_argument(
+        "--expect-arch",
+        required=True,
+        choices=["arm64", "x86_64", "aarch64"],  # aarch64: the linux ARM64 leg (W9-A1b)
+    )
     args = ap.parse_args()
 
     archive = Path(args.archive).resolve()
@@ -99,7 +103,11 @@ def main() -> int:
         mnfx = tree / "bin" / "mnfx"
         for bin_path in (lib, mnfx):
             f = run(["file", str(bin_path)]).stdout
-            want = "arm64" if args.expect_arch == "arm64" else "x86_64"
+            # Identity mapping: 'arm64' (Mach-O), 'x86_64' (ELF/intel +
+            # Mach-O), 'aarch64' (ELF/arm64 — `file` prints "ARM
+            # aarch64"). The .a is proven by the static-linkage leg
+            # below; only the dylib and the CLI are probed here.
+            want = args.expect_arch
             if want not in f:
                 die(f"{bin_path.name}: arch mismatch (file says: {f.strip()})")
         print(f"PASS architecture ({args.expect_arch} matches dylib/static/CLI)")
