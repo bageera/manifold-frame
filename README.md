@@ -9,7 +9,7 @@ modifying the engines: an MNF8/MNF9 payload embedded under MNFX decodes
 byte-identically to its standalone decode. Design per ADR-009 and its
 review in the manifold repo (`docs/adr-009-mnfx-review.md`).
 
-## Status: v0.2.0 release candidate — F1–F4 qualified at `02a4c9a`; post-rc1 dead-API cleanup (`1b099b6`) re-stamps the rc; F5 publication pending requalification + crates.io login (docs/w8f5-publication.md)
+## Status: v0.2.0 rc2 — fresh F4 requalified at `37c940dd` (engine 1.16.0 authority vintage; suite 90/90, CI 4/4, dry-run green, archives checksum-verified); F5 publication pending crates.io login (docs/w8f5-publication.md)
 
 Release qualification evidence: W8-F1 audit resolution + F2 conformance
 (90 tests / 0 failed over the full release suite; fuzz distributions

@@ -97,9 +97,32 @@ DOUBLES AS THE P1 DRIFT REPORT — a separately-run P1 is discharged.
 ### Vintage B — engine 1.16.0 (release-authority vintage)
 
 Re-pin at `37c940dd` (`Cargo.lock` single line, manifold-codec
-1.16.0 restored). Dry-run 47881851857 dispatched at `37c940dd…`;
-this section records its result (CI at the re-pin sha, dry-run
-jobs, archived SHA256SUMS re-verification, provenance pin).
+1.16.0 restored). RESULT (2026-12-07):
+
+- CI 4/4 at `37c940dd` (run 47881827100: i686, macos, msrv, linux —
+  `--locked` against the re-pinned lock); CI also green at the docs
+  follow-up `ad46b8a` (47882008544).
+- release.yml dry-run 47881851857: **all seven jobs success** —
+  matrix_setup, both builds, both validates, both consumer stacks
+  (B4 2.2/3/4/5/6 pass on BOTH platforms), publish skipped.
+- Archives independently re-verified: internal `SHA256SUMS` 9/9 OK
+  on BOTH archives; file hashes `dist-aarch64` `8634ccb4…69fb4a2`,
+  `dist-x86_64` `93cfceed…4021e83`; provenance `git_commit =
+  37c940dd…` AND `engine_version = 1.16.0` on both platforms —
+  the release-authority vintage holds.
+
+**F4 (fresh) = COMPLETE at `37c940dd`/`bae839a4` line with the 1.16.0
+authority pin.** Coverage honesty: the 90-test release-profile suite
+exercised the LOCAL engine tree (necessarily 1.17.2 — the corpus leg
+re-encodes through the path dep; evidence = Vintage A); the release
+vintage 1.16.0 is covered by CI `--locked` (lib + capi + 32-bit
+hostile) and the dry-run's vendored builds + ten validate legs +
+consumer gates. Post-qualification commits (`ad46b8a…`) are ledger
+docs only and touch no packaged input of the pinned vintage.
+**Publication base (F5 step 1 freeze) = `37c940dd`**: re-cut the
+release worktree there, `cargo package`, and publish that `.crate`
+so the registry artifact matches the qualified archives; do NOT
+publish from `02a4c9a` or from a drifting main checkout.
 
 ## Hold
 

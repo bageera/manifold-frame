@@ -27,6 +27,20 @@ F1–F4-qualified tree at `02a4c9a`; post-rc1 edits (`1b099b6` dead-API
 removal; `f509ffc` README/CHANGELOG disposition) re-stamp the candidate
 as **rc2** per that rule — publication waits on a fresh F4.
 
+- Fresh-F4 rc2 COMPLETE — Vintage B engine 1.16.0 authority vintage
+  qualified at `37c940dd` (lock re-pin after the in-session
+  path-dep auto-update that shipped the 1b099b6 cleanup; the fully
+  green 1.17.2 vintage evidence is PRESERVED as the P1 drift
+  report): CI 4/4 `--locked` (47881827100), release.yml dry-run
+  7/7 jobs (47881851857) incl. B4 5/5 both platforms after the
+  Tahoe pkg-config machinery fix (`bae839a`), archives 9/9
+  SHA256SUMS OK both platforms with provenance pinning `37c940dd`
+  + engine 1.16.0. Publication base = the `37c940dd` freeze (fresh
+  `.crate` sha recorded at publish time; post-qualification
+  commits are ledger docs only). F5 remain: interactive
+  `cargo login` + `cargo publish` from the freeze, registry
+  read-back + checksum verify, `consume_release.sh` at 0.2.0,
+  then the tag + production binary run per the approved order.
 - Post-rc1 disposition — README state board updated per the agreed
   execution sequence (docs-only; no wire, no API, no test change):
   the status header carries the rc re-stamp rule (post-`1b099b6`
