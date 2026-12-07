@@ -24,6 +24,20 @@ below were written for [Unreleased] during W8; they land in 0.2.0 as
 the release content. A source change after the F4 requalification
 triggers another rc stamp and a fresh F4 run.
 
+- Post-rc1 cleanup — dead-API removal (NO wire change; re-stamps the
+  rc per the F4 rule): three unreferenced 0.2.0 entry points removed
+  before registry publication (0 call sites across src, capi, tests,
+  integrations, scripts; no published consumer — 0.1.1 is the last
+  shipped surface): `decode_pixels_limited`, `decode_image_limited`,
+  `parse_limited` (the owned+limits combo; the bounded path is the
+  borrowed family — `parse_borrowed_limited` +
+  `decode_image_borrowed_limited`/`decode_pixels_borrowed_limited`),
+  plus the never-read `capi` feature flag from the manifest. Owned
+  unlimited (`parse`, `decode_image`, `decode_pixels`) and the full
+  borrowed/limited families unchanged. Re-adding an owned-limits combo
+  later is a trivial additive bump. Executed verification: fmt, clippy
+  (--workspace --all-targets), `cargo test --lib`,
+  `cargo test -p manifold-frame-capi`.
 - W8-F5 — publication sequence opened (F1–F4 qualification complete;
   publication state live in docs/w8f5-publication.md): the production
   tag run caught a latent publish-gate false positive at its first

@@ -329,14 +329,13 @@ pub fn crc32c(data: &[u8]) -> u32 {
 }
 
 pub use crate::decode::{
-    decode_image, decode_image_borrowed, decode_image_borrowed_limited, decode_image_limited,
-    decode_pixels, decode_pixels_borrowed, decode_pixels_borrowed_limited, decode_pixels_limited,
-    BorrowedPixels, Metadata,
+    decode_image, decode_image_borrowed, decode_image_borrowed_limited, decode_pixels,
+    decode_pixels_borrowed, decode_pixels_borrowed_limited, BorrowedPixels, Metadata,
 };
 pub use crate::error::Error;
 pub use crate::limits::{check_embed_input, check_header, check_plane, DecodeLimits};
 pub use crate::parser::{
-    parse, parse_borrowed, parse_borrowed_limited, parse_limited, serialize, serialize_checked,
+    parse, parse_borrowed, parse_borrowed_limited, serialize, serialize_checked,
     validate_codec_compatibility, BorrowedChunk, Chunk,
 };
 

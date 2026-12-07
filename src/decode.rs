@@ -117,21 +117,6 @@ pub fn decode_pixels_borrowed_limited<'a>(
     })
 }
 
-/// W8-E2: owning limits-aware decode (plane ceilings enforced in the
-/// shared core before the materialization copy).
-pub fn decode_pixels_limited(
-    hdr: &ContainerHeader,
-    chunks: &[Chunk],
-    limits: &crate::limits::DecodeLimits,
-) -> Result<Pixels> {
-    let (dims, samples) = decode_pixels_gen(hdr, chunks, Some(limits))?;
-    Ok(Pixels {
-        dims,
-        format: hdr.pixel_format,
-        samples: samples.into_owned(),
-    })
-}
-
 pub fn decode_pixels_borrowed<'a>(
     hdr: &ContainerHeader,
     chunks: &'a [BorrowedChunk<'a>],
@@ -419,26 +404,6 @@ pub fn decode_image<'a>(
     chunks: &'a [Chunk],
 ) -> Result<(Pixels, Metadata<'a>)> {
     let (dims, samples) = decode_pixels_gen(hdr, chunks, None)?;
-    let meta = validate_metadata_gen(hdr, chunks)?;
-    Ok((
-        Pixels {
-            dims,
-            format: hdr.pixel_format,
-            samples: samples.into_owned(),
-        },
-        meta,
-    ))
-}
-
-/// W8-D2: the borrowed full image — raw planes stay zero-copy, metadata
-/// borrows the ORIGINAL input bytes, and all lifetimes tie to the input.
-/// W8-E2: limits-aware owning full image.
-pub fn decode_image_limited<'a>(
-    hdr: &ContainerHeader,
-    chunks: &'a [Chunk],
-    limits: &crate::limits::DecodeLimits,
-) -> Result<(Pixels, Metadata<'a>)> {
-    let (dims, samples) = decode_pixels_gen(hdr, chunks, Some(limits))?;
     let meta = validate_metadata_gen(hdr, chunks)?;
     Ok((
         Pixels {

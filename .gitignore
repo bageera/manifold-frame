@@ -1,3 +1,4 @@
 /target
 /dist
 capi/tests/c-smoke/crates/*/target/
+capi/tests/c-smoke/crates/*/Cargo.lock

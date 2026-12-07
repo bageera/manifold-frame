@@ -49,25 +49,6 @@ pub fn parse_borrowed_limited<'a>(
     parse_borrowed_impl(buf, Some(limits))
 }
 
-/// W8-E2: owning limits-aware parse (payloads materialized after the
-/// bounded walk).
-pub fn parse_limited(
-    buf: &[u8],
-    limits: &crate::limits::DecodeLimits,
-) -> Result<(ContainerHeader, Vec<Chunk>)> {
-    let (hdr, borrowed) = parse_borrowed_limited(buf, limits)?;
-    Ok((
-        hdr,
-        borrowed
-            .into_iter()
-            .map(|bc| Chunk {
-                header: bc.header,
-                stored: bc.stored.to_vec(),
-            })
-            .collect(),
-    ))
-}
-
 /// Validate the container header; return it and the offset just past it.
 fn parse_header(buf: &[u8]) -> Result<(ContainerHeader, usize)> {
     if buf.len() < HEADER_SIZE {
