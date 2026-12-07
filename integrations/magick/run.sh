@@ -26,22 +26,6 @@ else
   LIBDIR="$PWD/target/release"
 fi
 mkdir -p /tmp/w6e   # consumer jobs have no producer fixture dump; the bridge output dir must exist
-# W9-A1b diagnostics: make the magick include resolution loud — one
-# line of pkg-config truth + the actual header locations on THIS host.
-echo "B4.4 diag: pkg-config --exists MagickCore rc=$(pkg-config --exists MagickCore; echo $?)"
-echo "B4.4 diag: cflags=[$(pkg-config --cflags MagickCore 2>&1)]"
-echo "B4.4 diag: pcfile=$(pkg-config --variable=pcfiledir MagickCore 2>&1)"
-echo "B4.4 diag: include scan:"
-echo "B4.4 diag: dpkg magick pkgs: $(dpkg -l 2>/dev/null | awk '/magick/ {print $2, $3}' | tr '\n' ';')"
-for pkg in libmagickcore-6-headers libmagickcore-6.q16-dev libmagickcore-dev; do
-  echo "B4.4 diag: $pkg: $(dpkg -L "$pkg" 2>/dev/null | grep -c "\.h$") .h files; MagickCore.h paths: $(dpkg -L "$pkg" 2>/dev/null | grep "MagickCore.h$" | tr '\n' ' ')"
-done
-echo "B4.4 diag: include roots: $(ls -d /usr/include/ImageMagick* 2>&1)"
-echo "B4.4 diag: cflags-only-I=[$(pkg-config --cflags-only-I MagickCore 2>&1)] rc=$?"
-ls /usr/include/ImageMagick-6/MagickCore/MagickCore.h 2>&1 | head -1
-pkg-config --cflags-only-I MagickCore 2>/dev/null | tr ' ' '\n' | grep '^-I' | sed 's/^-I//' | while read -r d; do
-  echo "  $d: $(find "$d" -maxdepth 2 -name 'MagickCore.h' 2>/dev/null | head -2 | tr '\n' ' ')"
-done
 cc -Wall -Wextra -Werror -I "$INCL" integrations/magick/magickload_mnfx.c \
    $(pkg-config --cflags MagickCore) \
    -L "$LIBDIR" -lmanifold_frame_capi -Wl,-rpath,"$LIBDIR" \

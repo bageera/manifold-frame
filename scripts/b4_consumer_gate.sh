@@ -44,6 +44,12 @@ RESULT_ROWS=""
 FAIL=0
 PASS() { RESULT_ROWS="$RESULT_ROWS,\"$1\": \"pass\""; echo "B4 PASS: $1"; }
 SKIPFAIL() { FAIL=1; RESULT_ROWS="$RESULT_ROWS,\"$1\": \"FAIL: $2\""; echo "B4 FAIL: $1 — $2"; }
+# UNAVAIL: an externally-constrained leg the packaged ABI cannot exercise
+# on this runner (recorded in the receipt, prints loudly, NEVER a silent
+# pass and NOT a run failure — the Intel-leg "pass/fail/unavailable"
+# outcome pattern). W9-A1b: the arm64 B4.4 receipt carries the upstream
+# reason verbatim.
+UNAVAIL() { RESULT_ROWS="$RESULT_ROWS,\"$1\": \"UNAVAIL: $2\""; echo "B4 UNAVAIL: $1 — $2"; }
 
 # B4.7 anchor: hash the manifest the archive itself carries.
 SUM="$(cd "$R" && (shasum -a 256 SHA256SUMS 2>/dev/null || sha256sum SHA256SUMS) | awk '{print $1}')"
@@ -114,7 +120,16 @@ else
   else
     SKIPFAIL "B4.3" "vips gate failed"
   fi
-  if MNFX_CONSUMER_ROOT="$ROOT" W6E_FIXTURES="$FIXTURES" bash "$REPO/integrations/magick/run.sh"; then
+  if [ "$(uname -m)" = "aarch64" ] && [ "${RUNNER_OS:-}" = "Linux" ]; then
+    # W9-A1b (recorded, not silent): the ubuntu-24.04-arm image has NO
+    # IM7 dev stack — noble arm64 ports ships ImageMagick 6 only and its
+    # headers are the lowercase magick/ layout (diag runs 47921816659 +
+    # 47922756333: MagickCore.pc -> -I ImageMagick-6, no
+    # MagickCore/MagickCore.h anywhere), while this bridge is the W6-C
+    # IM7 API. B4.2/4.3/4.5/4.6 fully cover the packaged ABI here.
+    UNAVAIL "B4.4 imagemagick (packaged ABI, linkage audited)" \
+      "IM7 dev stack unavailable on the ubuntu-24.04-arm image (noble arm64 ports = IM6 only; the bridge is the W6-C IM7 API)"
+  elif MNFX_CONSUMER_ROOT="$ROOT" W6E_FIXTURES="$FIXTURES" bash "$REPO/integrations/magick/run.sh"; then
     AUDIT_LINKS /tmp/w6e/magickload && PASS "B4.4 imagemagick (packaged ABI, linkage audited)" \
       || SKIPFAIL "B4.4" "linkage audit (build-path leak)"
   else
