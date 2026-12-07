@@ -9,7 +9,7 @@ modifying the engines: an MNF8/MNF9 payload embedded under MNFX decodes
 byte-identically to its standalone decode. Design per ADR-009 and its
 review in the manifold repo (`docs/adr-009-mnfx-review.md`).
 
-## Status: 0.2.0 PUBLISHED (2026-11-19, rc1 vintage; registry read-back verified 2026-12-07) — post-publication cleanup + GA audit queue under 0.2.1; F5 remnant: production binary run for v0.2.0 (tag on the `02a4c9a` lineage + Tahoe B4 machinery backport), then public release (docs/w8f5-publication.md)
+## Status: v0.2.0 PUBLISHED AND RELEASED — crates.io (2026-11-19, rc1 vintage, registry + consumer + checksum verified) and GitHub release public (2026-12-07, archives + SHA256SUMS verified) — W8-F5 CLOSED — post-publication cleanup + GA audit queue under 0.2.1 (docs/w8f5-publication.md, docs/w9a0-ga-audit.md)
 
 Release qualification evidence: W8-F1 audit resolution + F2 conformance
 (90 tests / 0 failed over the full release suite; fuzz distributions

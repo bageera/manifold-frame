@@ -9,10 +9,10 @@
 | 3. Registry availability + checksum | DONE 2026-12-07 (row 2's read-back: index/API consistent, checksum verified against downloaded bytes) |
 | 4. `manifold-frame-capi` publish | DISPOSED-BY-DESIGN: `publish = false` verified in F3 (the archives are its distribution; not modified — that would change the approved candidate) |
 | 5. Independent registry consumers | **DONE 2026-12-07** — `scripts/consume_release.sh 0.2.0` green (`CONSUMER RUN OK`): registry-only `cargo add manifold-frame@0.2.0`, lib raw-plane roundtrip exact, installed-CLI PNG→MNFX→PNG 16x16 exact RGB8 reconstruction (+34 B framing). Steps 2–5 complete → the hold condition for the production run is satisfied. |
-| 6. Tag `v0.2.0` | IN FLIGHT 2026-12-07 — cut at `8936a82` = `03fe9be` (authorized `02a4c9a` lineage, the vintage the registry carries) + MACHINERY-ONLY backport of the Tahoe B4 pkg-config fix (`bae839a`'s release.yml hunk; not a packaged input); the production run's own full gate set is the fresh qualification at the tagged sha |
-| 7. Production binary workflow | run 44421511637: builds/validates/consumers ALL GREEN; publish job REFUSED by the tag-version guard — incident below; re-run after the fix |
-| 8. Draft verification | pending |
-| 9. Public release + downloads | pending |
+| 6. Tag `v0.2.0` | **DONE 2026-11-19** — the original cut at `02a4c9a` was replaced by the annotated re-cut at `62535b4` immediately after the publish-gate fix (tag object `74aba629…`; local == remote; packaged inputs = the qualified rc1 vintage) |
+| 7. Production binary workflow | **DONE-with-finding** — run 44436917212: builds, validates, B4 consumer stacks BOTH platforms ALL GREEN; NO guard refusal (the (version,target) fix held). ONLY defect: the publish job died AFTER draft-create + asset-upload at `gh release download` inside the non-git `/tmp/asset-verify` (`fatal: not a git repository` — gh repo inference). Machinery fix on main: `--repo bageera/manifold-frame` on the download line. The interrupted verification was completed externally (row 8) |
+| 8. Draft verification | **DONE 2026-12-07** (external completion of the interrupted verify): release-layer SHA256SUMS OK on both archives; internal SHA256SUMS 9/9 OK both; provenance `62535b46` + `engine_version 1.16.0` (the authority vintage) + `package_version 0.2.0` + correct targets both platforms; registry `.crate` cksum `4b72c0a1…` matches index AND downloaded bytes; `consume_release.sh 0.2.0` green |
+| 9. Public release + downloads | **DONE 2026-12-07T19:00:41Z** — draft flipped public: https://github.com/bageera/manifold-frame/releases/tag/v0.2.0 (two platform archives + SHA256SUMS). **W8-F5 CLOSED.** |
 
 ## Incident (caught by the designed guard, zero publication side effects)
 

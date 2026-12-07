@@ -35,6 +35,17 @@ The accepted post-publication candidate (rc2 + W9-A0) queues here and
 ships at the next additive bump (W9-A1 CLI pixel-parity + the
 linux-arm64 leg, gated on W8-F5 closure):
 
+- F5 CLOSED 2026-12-07 — the v0.2.0 production release is PUBLIC
+  (https://github.com/bageera/manifold-frame/releases/tag/v0.2.0,
+  published 19:00:41Z): registry 0.2.0 (2026-11-19, cksum `4b72c0a1…`
+  verified) + the Nov-19 draft assets verified at every layer
+  (release SHA256SUMS 2/2, internal 9/9 both archives, provenance
+  `62535b46` + engine 1.16.0 both targets) + registry consumer green,
+  then the draft flipped. Root cause of the Nov-19 incomplete flip
+  was the publish job's `gh release download` inside a non-git
+  scratch dir (repo inference fatal) — machinery patched (`--repo`
+  flag). Completing this closes GA blocker D1; the post-publication
+  cleanup + W9-A0 audit content queues under 0.2.1 (W9-A1 line).
 - W9-A0 — GA discovery audit PRE-REGISTERED + executed (discovery-ONLY;
   no implementation, no gate re-execution): the initiative's items 1–2
   were already satisfied by the rc2 qualification (`37c940dd`, engine
