@@ -1,5 +1,14 @@
 # W9-A0 — General-Availability discovery audit (pre-registered; discovery-only)
 
+**STATUS: ACCEPTED AND CLOSED (2026-12-07, commit `1550c23`).** All
+eight classifications, seven ranked deficiencies and the pre-registered
+W9-A1a/A1b gates retained verbatim. P1 is formally discharged through
+the preserved Vintage A conformance evidence — no repeat run, no engine
+promotion. W9-A1a/A1b may not begin before W8-F5 closure; W9-A2 stays
+gated behind demonstrated consumer demand; metadata conversion and
+additional packaging channels remain deferred; the Intel macOS runner
+limitation stays explicitly retained.
+
 Initiative: transition Manifold-Frame from a qualified image container
 into a broadly consumable lossless image format. This document is the
 W9-A0 audit deliverable. NOTHING was implemented by this audit.
