@@ -9,7 +9,7 @@ modifying the engines: an MNF8/MNF9 payload embedded under MNFX decodes
 byte-identically to its standalone decode. Design per ADR-009 and its
 review in the manifold repo (`docs/adr-009-mnfx-review.md`).
 
-## Status: v0.2.0 PUBLISHED AND RELEASED — crates.io (2026-11-19, rc1 vintage, registry + consumer + checksum verified) and GitHub release public (2026-12-07, archives + SHA256SUMS verified) — W8-F5 CLOSED — post-publication cleanup + GA audit queue under 0.2.1 (docs/w8f5-publication.md, docs/w9a0-ga-audit.md)
+## Status: v0.3.0 RELEASE CANDIDATE (rc; W9-A1 qualification complete, engine 1.16.0 authority) — content: dead-API cleanup + six-format CLI decode-to-PNG parity + linux ARM64 leg; the 0.3.0 version decision records the API-incompatibility boundary (docs/w9a1-qualification.md); fresh F4 + publication in flight (docs/w8f5-publication.md)
 
 Release qualification evidence: W8-F1 audit resolution + F2 conformance
 (90 tests / 0 failed over the full release suite; fuzz distributions
@@ -114,7 +114,7 @@ at decode.
 ## Versioning
 
 The wire grammar is frozen for v1; the container publishes under
-semver, now on the `0.2.0` release-candidate line (0.1.x remains
+semver, now on the `0.3.0` release-candidate line (0.1.x and 0.2.0 remain
 published and consumable; the 0.1.x calling contracts stay intact). The
 C ABI keeps the two-function surface, status values and caller-owned
 memory contract unchanged; the C consumer doc (capi-README.md, shipped

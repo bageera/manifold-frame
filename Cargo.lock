@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "manifold-frame"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "manifold-codec",
  "png 0.18.1",
@@ -204,7 +204,7 @@ dependencies = [
 
 [[package]]
 name = "manifold-frame-capi"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "manifold-frame",
 ]

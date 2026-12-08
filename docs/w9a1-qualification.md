@@ -135,6 +135,14 @@ metadata conversion, packaging channels, Windows, Intel-mac (retired
 runner fleet), any engine-dependency promotion (vendored 1.16.0 stays
 the authority), any wire/C-ABI change.
 
+**DECISION 2026-12-07 (release owner): v0.3.0, not v0.2.1.** The
+published-function removals (three pub fns present in the registered
+0.2.0, never documented, zero known users) warrant the incompatible
+pre-1.0 increment under Cargo compatibility conventions; the 0.2.1
+recommendation above is overridden and the decision recorded in the
+CHANGELOG 0.3.0 rc section. This document's 0.2.1 references stand as
+the recommendation-of-record.
+
 ## Disposition
 
 W9-A1 executed and qualified. Version remains 0.2.0 in the manifests;

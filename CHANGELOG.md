@@ -29,11 +29,29 @@ crate (publish = false, ships in the binary archives) moves in
 lockstep; the C surface — signatures, status values, caller-owned
 memory — is unchanged.
 
-# 0.2.1 — pending (post-publication planning line; NOT published)
+# [0.3.0] — release candidate (rc; W9-A1 qualification + post-publication candidate)
 
-The accepted post-publication candidate (rc2 + W9-A0) queues here and
-ships at the next additive bump (W9-A1 CLI pixel-parity + the
-linux-arm64 leg, gated on W8-F5 closure):
+**VERSION DECISION (2026-12-07, release owner): v0.3.0, not v0.2.1.**
+The removal of three previously published public Rust functions
+(`decode_pixels_limited`, `decode_image_limited`, `parse_limited` — all
+present in the registered 0.2.0 crate, never documented, zero known
+users) is the incompatible change; under Cargo compatibility
+conventions that warrants the pre-1.0 minor increment, so the planned
+0.2.1 patch is rejected and the line moves 0.2.0 → 0.3.0. **Rust API
+compatibility boundary: 0.2.x callers keep every 0.2.0 item;
+every 0.1.x contract intact; everything this 0.3.0 line adds
+(borrowed/limited families minus the dead owned-limited trio, the
+checked producer, the CLI six-format decode) is additive.**
+
+Content: the post-publication dead-API cleanup; the W9-A1a six-format
+CLI decode-to-PNG parity (bounded borrowed path); the W9-A1b native
+linux ARM64 distribution leg (B4.4 imagemagick = receipt-bearing
+UNAVAIL on the arm64 runner — noble arm64 ports ships IM6 only); the
+validator/UNAVAIL/publication machinery corrections. Wire: MNFX v1,
+unchanged. C ABI: unchanged (two functions, status values,
+caller-owned memory). Engine: vendored `1.16.0` stays the release
+authority. Registered consumers on 0.2.0 keep a working contract.
+Historical planning rows below landed in this section during W9.
 
 - W9-A1 EXECUTED — CLI pixel-parity + the linux ARM64 leg (the
   pre-registered gates; additive surfaces only; NO publication — the
@@ -74,9 +92,14 @@ linux-arm64 leg, gated on W8-F5 closure):
     fixes along the way: the validator's aarch64 choice (`96baf31`),
     the UNAVAIL disposition + receipt contract (`416f921`,
     `8a9b060`). Full evidence + the bounded v0.2.1 recommendation in
-    `docs/w9a1-qualification.md` — NO publication performed; the
-    version stays 0.2.0 pending release-owner approval of the rc
-    stamp.
+    docs/w9a1-qualification.md — full evidence + the bounded v0.2.1 release
+    recommendation (NO publication performed; the version stays 0.2.0
+    pending release-owner approval).
+
+    **DECISION 2026-12-07 (release owner): v0.3.0, not v0.2.1** — the
+    published-function removals warrant the incompatible pre-1.0
+    increment; recommendation overridden, decision recorded in the
+    CHANGELOG 0.3.0 rc section.
 - F5 CLOSED 2026-12-07 — the v0.2.0 production release is PUBLIC
   (https://github.com/bageera/manifold-frame/releases/tag/v0.2.0,
   published 19:00:41Z): registry 0.2.0 (2026-11-19, cksum `4b72c0a1…`
