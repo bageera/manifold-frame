@@ -225,21 +225,43 @@ jobs:
             --notes "Per-target archives (bin/ include/ lib/ share/, provenance.json, SHA256SUMS) + external SHA256SUMS. Provenance records: wire v1, git commit, rustc/cargo versions, locked engine version + registry checksum, target and runner architecture, shared-library lists. MNFX v1 wire grammar: docs/mnfx-grammar.md.\n\nPlatform note: the linux aarch64 archive is distributed with the B4 consumer receipt B4.4 imagemagick = UNAVAIL on the ubuntu-24.04-arm image (noble arm64 ports ships ImageMagick 6 only, lowercase magick/ headers; the C-ABI magick bridge is the W6-C IM7 API) — the packaged ABI on that target is covered by B4.2 standalone consumer, B4.3 libvips, B4.5 relocatability and B4.6 hostile-input legs, all pass; the ImageMagick consumer leg is revisited when upstream ships an IM7 dev stack for arm64. Not a silent pass.\n\nQualifications preserved: (1) MNF9 resource exposure — the embedded payload limit is not a strict bound on MNF9 internal working memory or execution time; (2) fuzz parity establishes acceptance parity across the tested mutation sets, not a universal proof of equivalent acceptance for every possible input."
           gh release upload "$GITHUB_REF_NAME" dist/*.tar.gz dist/SHA256SUMS
           mkdir -p /tmp/asset-verify && cd /tmp/asset-verify
-          gh release download "$GITHUB_REF_NAME" --repo bageera/manifold-frame \
-            --pattern '*.tar.gz' --pattern 'SHA256SUMS'
+          # Draft asset propagation can lag the upload by >30 s (the
+          # v0.3.0 run failed its in-job check on a raced download while
+          # all four assets were staged). Retry download+verify instead
+          # of failing on the first pass.
           python3 - <<'PY'
-          import hashlib, sys
+          import hashlib, os, subprocess, sys
           from pathlib import Path
-          want = dict(
-              line.split()[1::-1] for line in  # "sha  name" -> name: sha
-              Path("SHA256SUMS").read_text().splitlines() if line.strip()
-          )
-          local = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(".").glob("*.tar.gz")}
+          from time import sleep
+          tag = os.environ["GITHUB_REF_NAME"]
+          def want_map():
+              return dict(
+                  line.split()[1::-1] for line in  # "sha  name" -> name: sha
+                  Path("SHA256SUMS").read_text().splitlines() if line.strip()
+              )
+          state = None
+          for attempt in range(4):
+              subprocess.run(["gh", "release", "download", tag,
+                              "--repo", "bageera/manifold-frame",
+                              "--pattern", "*.tar.gz", "--pattern", "SHA256SUMS"],
+                             check=True)
+              if Path("SHA256SUMS").exists():
+                  want = want_map()
+                  local = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                           for p in Path(".").glob("*.tar.gz")}
+                  missing = [n for n in want if n not in local]
+                  if not missing:
+                      state = "ok"
+                      break
+                  state = missing
+              if attempt < 3:
+                  sleep(30)
+          if state is None:
+              sys.exit("no SHA256SUMS downloaded — upload verification failed")
+          if state != "ok":
+              sys.exit(f"missing uploaded assets after 4 attempts: {state}")
           if not local:
               sys.exit("no assets downloaded — upload verification failed")
-          missing = [n for n in want if n not in local]
-          if missing:
-              sys.exit(f"missing uploaded assets: {missing}")
           bad = [n for n, h in local.items() if h != want[n]]
           if bad:
               sys.exit(f"uploaded assets with WRONG bytes: {bad}")

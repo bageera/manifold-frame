@@ -138,3 +138,72 @@ The public GitHub release stays unpublished until steps 2–5 complete
 (registry publish, availability + checksum read-back, consumer smoke at
 0.2.0) — the draft staging exists precisely so the publication cannot
 go out before the registry line is verified.
+
+## W9 release — v0.3.0 (2026-12-08): CLOSED
+
+The three-level sequence (post-publication candidate → qualification →
+publication) completed under the standing gate contract. Engine
+`1.16.0` authority preserved; MNFX v1 frozen; C ABI unchanged.
+
+1. **Candidate + version decision** — rc stamp `4e2824f` (manifests
+   0.2.0 → 0.3.0 in lockstep; capi package + dependency in step). The
+   owner's DECISION: **v0.3.0, not v0.2.1** — the removal of three
+   previously published public functions
+   (`decode_pixels_limited`,
+   `decode_image_limited`, `parse_limited`) warrants the
+   incompatible pre-1.0 increment under Cargo compatibility
+   conventions; recorded in the CHANGELOG 0.3.0 section and
+   `docs/w9a1-qualification.md` (its 0.2.1 recommendation stands as
+   the recommendation-of-record). Engine lock re-pinned 1.16.0 before
+   the stamp (the in-session accretion hit again and was restored
+   twice — the recorded trap is now procedural).
+2. **Fresh F4 at the exact candidate** — release-profile suite
+   **91/91 over 20 targets, 0 failed** (corpus leg 513 s release);
+   CI green; three-leg dry run `47990244491` green (3 builds, 3
+   ten-leg validators, 3 consumer-b4 legs).
+3. **Registry publication** — `cargo publish` from the authority-lock
+   tree 2026-12-08: sparse-index read-back `vers 0.3.0`, cksum
+   `1875412f39fe9521c2c9da15839b992ff73b4314755424d22088ea545c049220`
+   == the packaged `.crate` sha (byte-identical pre-publish package),
+   not yanked, `max_version 0.3.0`. Contents verified: the three
+   removed fns ABSENT, version 0.3.0, manifest floor
+   `manifold-codec ^1.14`; the shipped in-crate lock is
+   registry-resolved (informational — the identical precedent as the
+   registered 0.2.0's 1.17.1 in-crate lock).
+4. **Consumer** — `consume_release.sh 0.3.0`: CONSUMER RUN OK (registry
+   only; lib raw-plane roundtrip exact; installed-CLI
+   PNG→MNFX→PNG exact).
+5. **Tag + production** — tag `v0.3.0` at `4e2824f`; production run
+   `47991477807`: all nine qualification legs green (3 builds, 3
+   validators, 3 consumer-b4). The publish job FAILED at its in-job
+   asset check — "missing uploaded assets" for all three archives
+   seconds after `gh release upload`: the known draft-asset
+   propagation lag raced the single-pass check while the draft itself
+   was already fully staged. Zero side effects beyond the draft
+   (the flip step never ran).
+6. **Independent draft verification** — all four draft assets
+   downloaded and re-verified: external SHA256SUMS 3/3 OK; internal
+   SHA256SUMS 9/9 OK per archive; provenance commit `4e2824f50f50` +
+   engine 1.16.0 + pkg 0.3.0 per target with runner architectures
+   recorded (arm64 / aarch64 / x86_64).
+7. **Public flip** — release notes applied (the linux-aarch64 B4.4
+   imagemagick UNAVAIL platform note verbatim + the two standing
+   qualifications + the API compatibility boundary; the
+   "not a silent pass" retention required by the authorization) and
+   the draft flipped by edit: PUBLIC
+   https://github.com/bageera/manifold-frame/releases/tag/v0.3.0,
+   published 2026-12-08T05:11:56Z, 4 assets.
+
+Machinery corrections carried by this release line (all
+machinery-only): the release notes template now carries the B4.4
+UNAVAIL platform note (`63f61b0`); the publish job's asset
+verification now retries download+verify four times over ~90 s for the
+propagation lag (root cause of the run-`47991477807` publish failure;
+applied AFTER the release — the next tagged run carries it).
+
+Standing restrictions unchanged: W9-A2, metadata conversion,
+packaging channels, Windows, Intel-mac, engine promotion, audio, video
+and new compression mathematics remain out; Manifold production HOLD
+intact; W7-B1 engine-side.
+
+**W9-A1 release (v0.3.0): CLOSED.**

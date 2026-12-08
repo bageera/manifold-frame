@@ -29,7 +29,20 @@ crate (publish = false, ships in the binary archives) moves in
 lockstep; the C surface — signatures, status values, caller-owned
 memory — is unchanged.
 
-# [0.3.0] — release candidate (rc; W9-A1 qualification + post-publication candidate)
+# [0.3.0] — 2026-12-08 (PUBLISHED; qualified at `4e2824f`)
+
+**PUBLISHED 2026-12-08** — registry
+(cksum `1875412f…5c049220` == the packaged `.crate` sha;
+contents verified: the three removals ABSENT, manifest floor
+`manifold-codec ^1.14`, in-crate lock registry-resolved — the same
+informational precedent as the registered 0.2.0; the release-authority
+1.16.0 vintage lives in the archive provenance) + GitHub release
+PUBLIC https://github.com/bageera/manifold-frame/releases/tag/v0.3.0
+(2026-12-08T05:11:56Z; 4 assets; notes carry the linux-aarch64 B4.4
+UNAVAIL platform note, the two standing qualifications and the API
+compatibility boundary). `consume_release.sh 0.3.0` OK (lib raw-plane
+roundtrip exact + installed-CLI PNG→MNFX→PNG exact). The version
+decision and compatibility boundary are recorded below.
 
 **VERSION DECISION (2026-12-07, release owner): v0.3.0, not v0.2.1.**
 The removal of three previously published public Rust functions

@@ -9,7 +9,7 @@ modifying the engines: an MNF8/MNF9 payload embedded under MNFX decodes
 byte-identically to its standalone decode. Design per ADR-009 and its
 review in the manifold repo (`docs/adr-009-mnfx-review.md`).
 
-## Status: v0.3.0 RELEASE CANDIDATE (rc; W9-A1 qualification complete, engine 1.16.0 authority) — content: dead-API cleanup + six-format CLI decode-to-PNG parity + linux ARM64 leg; the 0.3.0 version decision records the API-incompatibility boundary (docs/w9a1-qualification.md); fresh F4 + publication in flight (docs/w8f5-publication.md)
+## Status: v0.3.0 PUBLISHED AND RELEASED — crates.io 0.3.0 (cksum `1875412f…5c049220` verified, 2026-12-08) + GitHub release public (https://github.com/bageera/manifold-frame/releases/tag/v0.3.0, 2026-12-08T05:11:56Z, archives + SHA256SUMS + provenance verified; consumer receipts OK) — content: dead-API cleanup, six-format CLI decode-to-PNG, linux ARM64 leg (B4.4 imagemagick receipt = UNAVAIL on the ubuntu-24.04-arm image, recorded not silent), API boundary recorded; MNFX v1 + C ABI unchanged; engine 1.16.0 authority (docs/w8f5-publication.md, docs/w9a1-qualification.md)
 
 Release qualification evidence: W8-F1 audit resolution + F2 conformance
 (90 tests / 0 failed over the full release suite; fuzz distributions
